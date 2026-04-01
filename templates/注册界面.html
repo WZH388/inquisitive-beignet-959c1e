@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册界面</title>
+    <link rel="stylesheet" href="../static/css/login.css">
+</head>
+<body>
+    <div class="login-box">
+        <span class="title">请注册</span>
+        <a href="http://127.0.0.1:5000/loginpage" class="register">立即登录</a>
+        <hr>
+        <input type="text" id="username" class="input1" placeholder="请输入用户名">
+        <br>
+        <input type="password"id="password1"class="input2"placeholder="请输入密码">
+        <br>
+        <input type="password"id="password2"class="input2"placeholder="请再次输入密码">
+        <br>
+        <input type="button" value="注册" class="btn" onclick="reg()"></input>        
+    </div>
+
+
+    <script>
+        function reg(){
+            //  1、获取用户名和密码
+           let username=document.getElementById('username').value;
+           let password1=document.getElementById('password1').value;
+           let password2=document.getElementById('password2').value;
+            // console.log(username)
+            // console.log(password)
+            
+            // 前端验证：验证用户输入的两次输入是否匹配
+            if (password1!=password2){
+                alert('两次密码输入不一致')
+                return;// 函数返回，阻止请求的提交
+            }
+
+            // 2、创建 XMLHttpRequest 对象
+            let xhr = new XMLHttpRequest()
+
+            //3、告诉ajax请求，去哪里验证，以及请求的方式
+            xhr.open('POST','http://127.0.0.1:5000/reg')
+            
+            //4、构建发送的数据
+            let data = new FormData()
+            data.append('username',username)
+            data.append('password',password1)
+
+            //5、发送请求
+            xhr.send(data)
+
+            // 6、请求状态监听
+            xhr.onreadystatechange = function(){
+                // 请求已经成功的代码
+                if (xhr.readyState === 4 && xhr.status===200){
+                    let res=JSON.parse(xhr.responseText)
+
+                    if (res.code===200){
+                        alert('注册成功，即将跳转到登陆界面')
+                        window.location.href='http://127.0.0.1:5000/loginpage'
+                    }
+                    else{
+                        alert(res.msg);// 把后端写好的失败相关信息返回给用户
+                    }
+                }
+            }
+
+
+        }
+
+    </script>
+</body>
+</html>

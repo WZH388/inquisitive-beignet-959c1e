@@ -1,0 +1,204 @@
+*{
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+}
+/* --------------------------头部信息------------------------------------ */
+.top{
+    width: 100%;
+    height: 400px;
+    /* background-color: rgba(204, 204, 204); */
+    margin-top: 70px;
+
+}
+nav{
+    /* 10px表示上下 60px表示左右 */
+    padding: 0px 60px;
+    width: 100%;
+    height: 70px;
+    background-color: rgba(255, 255, 255,0.9);
+    /*让本容器的元素水平排列 */
+    display: flex;
+    justify-content:space-between;/* 可以让第一个项目紧贴起始边缘，最后一个紧贴结束边缘 */
+    align-items:center;/* 垂直居中 */
+    /* 将元素固定在某个位置用固定定位 */
+    position: fixed;
+    top:0;/*距离顶部距离为0*/
+}
+/* 两个值之间加空格，表示层级关系 */
+.nav-right a{
+    text-decoration: none;
+    font-size: 18px;
+    color: rgba(98, 98, 98,0.9);
+    margin-left: 30px;
+    padding: 6px 12px;
+    /* 设置圆角效果 */
+    border-radius: 6px 20px;
+    /* transition设置样式变化的时候，可以设置样式变化时间 */
+    /* 比如background-color可以设置背景颜色渐变时间 */
+    /* all指的是所有样式 */
+    transition: all 0.5s;
+    
+
+}
+/* 鼠标悬浮（放置字体上）所呈现的效果 */
+.nav-right a:hover{
+    background-color: #b7deef;
+    font-weight: bold;
+    
+}
+.nav-left{
+    font-size: 26px;
+}
+.banner{
+    width: 100%;
+    height: 400px;/*和header高度一致*/
+    position: relative;
+   
+}
+.banner img{
+    width: 100%;
+    height: 400px;
+    /* 图片同时设置宽高并且不变形 */
+    object-fit: cover;
+}
+
+/* 左右切换按钮,给多个元素同时设置样式，用逗号隔开*/
+#prev,#next{
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 24px;
+    background-color: rgba(0, 0, 0,0.5 );
+    border:none;
+    color:white;
+
+    /*子绝父相  */
+    position: absolute;
+    top: 50%;
+    /* 向上移动自身高度50%  保证元素完全居中显示*/
+    transform: translateY(-50%);
+    /* 将鼠标放置可以改变成手指样式 */
+    cursor: pointer;
+}
+#prev{
+    left: 20px;
+}
+#next{
+    right: 20px;
+}
+
+/* 切换小圆点 */
+.dots{
+    width: 100%;
+    height: 30px;
+
+    /* 利用子绝父相定位 */
+    position: absolute;
+    bottom: 10px;
+
+    /* 让小圆点水平排列 */
+    display: flex;
+    justify-content:center;
+    align-items:center;
+
+}
+.dot{
+    width: 12px;
+    height: 12px;
+    background-color:rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    margin: 0 5px;
+    cursor: pointer;
+}
+
+
+
+/* --------------------------主体内容------------------------------------ */
+.main{
+    width: 60%;
+    /* 网页中的单个元素设计固定宽度后，左右外边距设置为auto，可以实现居中效果*/
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.main_top{
+    display: flex;
+
+
+}
+.main_top_left{
+    flex: 1;
+    font-size: 18px;
+    line-height: 1.8;
+
+}
+
+.main_top_right{
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    background-image: url('../img/resource/congri.jpg');/*图片不设置宽高无法显示*/
+    margin-left: 10px;
+    /* 设置圆角效果 */
+    border-radius: 10px;
+    /* 添加阴影效果 左右偏移值，上下偏移值，模糊效果，阴影颜色*/
+    box-shadow:0px 10px 10px rgba(0, 0, 0,0.5 )
+}
+.main_top_right:hover{
+    box-shadow:0px 10px 20px rgba(0,0,0.5)
+}
+
+.main_bottom{
+    display: flex;
+    /* 当空间不足时换行 */
+    flex-wrap: wrap;
+
+    
+}
+.main_bottom .item{
+    /* 1表示四个元素各占一分，200表示最小宽度不小于200px */
+    flex: 1 150px;
+    background-image: url('../img/resource/account.png');
+    height: 250px;
+    background-position: center;
+    background-size: cover;
+    border-radius: 12px;
+    margin: 10px;
+    transition: all 0.3s
+}
+.main_bottom .item:hover{
+    /* 向上移动10像素 */
+    transform: translateY(-10px);
+}
+
+
+/* --------------------------底部信息------------------------------------ */
+.foot{
+    padding: 20px;
+    background-color:#dffdfb;
+}
+.foot_box{
+    /* 设置最大宽度 */
+    max-width: 1200px;
+    margin: 0 auto;
+    
+}
+.foot-column{
+    float: left;
+    width: 23%;
+    margin-left:2%;
+    padding: 5px;
+}
+.foot-column h3{
+    font-size: 20px;
+    margin-bottom: 10px;
+    border-left: 5px solid #665dc8 ;
+}
+.foot-column p{
+    /* 设置行高 */
+    line-height: 1.8;
+
+}
+.foot_bottom_p{
+    display: flex;
+    justify-content:center
+}

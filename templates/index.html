@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../static/css/index.css">
+</head>
+
+<body>
+    <!-- 
+           网页通常是由三部分组成：
+             1.头部信息header  2.主体内容main  3.底部信息footer
+    -->
+
+    <!-- 头部信息-->
+    <header class="top">
+        <!--nav表示导航栏  -->
+        <nav>
+            <div class="nav-left">创客企业管理</div>
+            <div class="nav-right">
+                <a href="" style="border-bottom: 3px solid #81cfe5;">首页</a>
+                <a href="">公司动态</a>
+                <a href="">加入我们</a>
+                <a href="">联系我们</a>
+            </div>
+        </nav>
+        <!-- banner表示横幅大图 -->
+        <div class="banner">
+            <!-- 1、4张轮播图片 图片默认是显示的，也就是display的值是block，none表示隐藏-->
+            <img src="../static/img/resource/bg1.jpg" class="slide" style="display: block;">
+            <img src="../static/img/resource/bg2.png" class="slide" style="display: none;">
+            <img src="../static/img/resource/bg3.jpg" class="slide" style="display: none;">
+            <img src="../static/img/resource/bg4.png" class="slide" style="display: none;">
+
+            <!-- 2、左右切换按钮 -->
+            <button id="prev">&#10094;</button>
+            <button id="next">&#10095;</button>
+
+            <!-- 3、切换小圆点 -->
+            <div class="dots">
+                <!-- 每个小圆点都绑定点击事件，事件触发后，调用切换轮播图的函数，传入不同的函数 -->
+                <span class="dot" onclick="showSlide(0)"></span>
+                <span class="dot" onclick="showSlide(1)"></span>
+                <span class="dot" onclick="showSlide(2)"></span>
+                <span class="dot" onclick="showSlide(3)"></span>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="main">
+        <section class="main_top">
+            <div class="main_top_left">
+                <p>当金融资源流向某一领域,其他社会资源能更快地在这一领域配置,从而提高资源利用效率。金融体系不仅满足各种资源需求。</p>
+                <p>金融系统为投资者提供中介服务，分散风险，流动性风险管理及项目评估，使社会资本的投融资配置更有效。</p>
+            </div>
+            <div class="main_top_right"></div>
+        </section>
+        <section class="main_bottom">
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+            <div class="item"></div>
+        </section>
+    </main>
+
+    <!-- 底部信息 -->
+    <footer class="foot">
+        <div class="foot_box">
+            <div class="foot-column">
+                <h3>鸣谢</h3>
+                <p>感谢所有支持我们的合作伙伴，投资者及创业者朋友们，助力创客企业成长。</p>
+            </div>
+            <div class="foot-column">
+                <h3>合作伙伴</h3>
+                <p>张红</p>
+                <p>粽子</p>
+                <p>百度</p>
+                <p>字节跳动</p>
+            </div>
+            <div class="foot-column">
+                <h3>关注我们</h3>
+                <p>微信公众号</p>
+                <p>微博</p>
+                <p>哔哩哔哩</p>
+                <p>抖音</p>
+            </div>
+            <div class="foot-column">
+                <h3>联系我们</h3>
+                <p>邮箱:zhangxiaoqing@hebut.com</p>
+                <p>电话:010-12345678</p>
+                <p>地址：上海汤臣一品</p>
+            </div>
+            <!-- 在最后一个浮动元素后，取消浮动 -->
+            <div style="clear: both;"></div>
+        </div>
+        <div class="foot_bottom">
+            <hr>
+            <p class="foot_bottom_p">Copyright 2018-2025 创客企业管理有限公司版权所有</p>
+        </div>
+    </footer>
+
+    <script>
+        // 定位到所有小圆点和轮播图
+        let slides=document.getElementsByClassName('slide')
+        let dots=document.getElementsByClassName('dot')
+        // console.log(dots)
+        // 定义一个索引，初始为0，记录当前已经切换到哪张图片
+        let currentIndex = 0
+
+        function showSlide(index){
+           // 把当前所有图片和小圆点的样式清空
+           for(let i = 0; i<slides.length; i++){
+              slides[i].style.display ='none'
+              dots[i].style.background='rgba(255, 255, 255, 0.9)';
+           }
+           // 然后把想要显示的图片显示出来，对应小圆点变为蓝色
+           dots[index].style.background ='#569cd6';
+           slides[index].style.display ='block';
+           currentIndex=index;
+        }
+        showSlide(0);
+
+        //左右切换按钮的点击事件，写在JS代码中
+        document.getElementById('prev').onclick = function(){
+            let index = currentIndex-1;
+            if(index < 0){
+                index = slides.length-1
+            }
+            showSlide(index)
+        }
+        document.getElementById('next').onclick = function(){
+            let index = currentIndex+1;
+            if(index>=slides.length){
+                index=0
+            }
+            showSlide(index)
+        }
+
+        // 自动轮播
+        // setInterval(函数，毫秒数)；让函数每过几毫秒执行一次
+        setInterval(function(){
+            let index = currentIndex+1;
+            if(index>=slides.length){
+                index=0
+            }
+            showSlide(index)
+        },3000)
+
+    </script>
+</body>
+
+</html>
